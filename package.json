@@ -1,0 +1,13 @@
+{
+  "name": "parsee-website",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Marketing site for Parsee — dev tooling only; the site itself ships as plain static files with no build step.",
+  "scripts": {
+    "lint:html": "html-validate index.html privacy.html",
+    "lint": "npm run lint:html"
+  },
+  "devDependencies": {
+    "html-validate": "^11.5.6"
+  }
+}

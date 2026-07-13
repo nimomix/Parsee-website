@@ -20,8 +20,23 @@ python3 -m http.server 8000
 # open http://localhost:8000
 ```
 
+## HTML validation
+
+`index.html` and `privacy.html` are checked with [html-validate](https://html-validate.org)
+to catch structural errors (unclosed tags, missing `alt`, bad nesting) before deploy.
+
+```sh
+npm install     # one-time, dev only
+npm run lint:html
+```
+
+Config lives in `.htmlvalidate.json`. The same check runs in CI on every push and pull
+request (`.github/workflows/lint.yml`).
+
 ## Deploy
 
 Push to `main`. GitHub Pages serves the root directory.
 
-No build step. No Node. No external runtime dependencies.
+The site itself has no build step and no runtime dependencies — it ships as the plain
+static files in the repo root. Node is used **only** for the dev-time HTML lint above and
+is never part of what gets served.
