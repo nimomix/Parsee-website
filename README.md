@@ -20,6 +20,18 @@ python3 -m http.server 8000
 # open http://localhost:8000
 ```
 
+## Checks
+
+Verify every internal link and asset reference resolves before deploying:
+
+```sh
+python3 scripts/check-links.py
+```
+
+It scans `index.html`/`privacy.html` (and any local stylesheet they link) for
+hrefs, `img`/`script` src, favicons, and CSS `url()` assets under `images/` and
+`fonts/`, and exits non-zero if any target file is missing. Stdlib only — no Node.
+
 ## Deploy
 
 Push to `main`. GitHub Pages serves the root directory.
