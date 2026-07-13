@@ -20,8 +20,21 @@ python3 -m http.server 8000
 # open http://localhost:8000
 ```
 
+## Tests / CI
+
+Node is used for CI checks only — the site itself ships no build step and no
+runtime dependencies. On every push/PR to `main`, `.github/workflows/ci.yml` runs:
+
+```sh
+npm run check:links   # static link/anchor/asset check across the HTML pages
+npm test              # app.js unit tests (node:test, no dependencies)
+npm run ci            # both, as CI runs them
+```
+
+All checks use only the Node standard library (no `npm install` needed).
+
 ## Deploy
 
 Push to `main`. GitHub Pages serves the root directory.
 
-No build step. No Node. No external runtime dependencies.
+No build step. No external runtime dependencies. Node is dev/CI tooling only.

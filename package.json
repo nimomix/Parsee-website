@@ -1,0 +1,13 @@
+{
+  "name": "parsee-website",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Marketing site for Parsee — static HTML/CSS/JS. Node is used only for CI checks, not at runtime.",
+  "type": "commonjs",
+  "scripts": {
+    "test": "node --test \"tests/*.test.js\"",
+    "check:links": "node tests/link-check.js",
+    "ci": "npm run check:links && npm test"
+  },
+  "license": "UNLICENSED"
+}

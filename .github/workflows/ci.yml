@@ -1,0 +1,39 @@
+name: CI
+
+# Gate every change to main: run the static link check and the app.js unit
+# tests so broken references / JS regressions are caught before deploy.
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+# Fork PRs run read-only (no secrets are used here anyway).
+permissions:
+  contents: read
+
+# Cancel superseded runs on the same ref.
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  checks:
+    name: Link check + unit tests
+    runs-on: ubuntu-latest
+    steps:
+      # First-party actions/* pinned to major-version tags (trusted publisher).
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+
+      # No dependencies to install — checks use only the Node standard library.
+      - name: Link check
+        run: npm run check:links
+
+      - name: Unit tests
+        run: npm test
