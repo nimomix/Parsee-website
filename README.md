@@ -20,6 +20,15 @@ python3 -m http.server 8000
 # open http://localhost:8000
 ```
 
+## Link/asset check
+
+```sh
+python3 scripts/check_links.py
+```
+
+Verifies every internal `<a href>`/`<img src>` in `index.html`/`privacy.html` resolves to a real
+file or in-page anchor, and flags any `images/` file nothing references.
+
 ## Deploy
 
 Push to `main`. GitHub Pages serves the root directory.
