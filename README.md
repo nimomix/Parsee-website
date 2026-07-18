@@ -37,3 +37,15 @@ hrefs, `img`/`script` src, favicons, and CSS `url()` assets under `images/` and
 Push to `main`. GitHub Pages serves the root directory.
 
 No build step. No Node. No external runtime dependencies.
+
+## Testing
+
+A Playwright smoke test (`tests/smoke.spec.js`) checks `index.html` and
+`privacy.html` for console errors, broken images, correct App Store / feedback
+links, and that `.fade-in` sections become visible on scroll.
+
+```sh
+npm install
+npx playwright install chromium
+npm test
+```
