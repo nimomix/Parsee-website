@@ -37,3 +37,14 @@ hrefs, `img`/`script` src, favicons, and CSS `url()` assets under `images/` and
 Push to `main`. GitHub Pages serves the root directory.
 
 No build step. No Node. No external runtime dependencies.
+
+## Tests
+
+`app.js` has unit tests under `test/`, run with Node's built-in test runner
+(no npm dependencies):
+
+```sh
+npm test
+```
+
+Dev-only — the site itself still ships with no build step and no Node.
