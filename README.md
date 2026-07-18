@@ -36,4 +36,13 @@ hrefs, `img`/`script` src, favicons, and CSS `url()` assets under `images/` and
 
 Push to `main`. GitHub Pages serves the root directory.
 
-No build step. No Node. No external runtime dependencies.
+No build step. No Node at runtime. No external runtime dependencies.
+
+## HTML validation
+
+`npm install && npm run validate:html` runs [html-validate](https://html-validate.org) over
+`index.html` and `privacy.html` to catch duplicate ids, unclosed tags, and invalid attribute
+usage before merge. This is dev-only QA tooling (CI + local checks) — it has no effect on the
+deployed site. Requires Node ^22.22.0 or >=24.8.0 (see `engines` in `package.json`).
+
+CI runs this automatically on every push and pull request (`.github/workflows/html-validate.yml`).
