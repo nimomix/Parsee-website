@@ -1,0 +1,11 @@
+{
+  "name": "parsee-website",
+  "private": true,
+  "description": "QA tooling for the Parsee marketing site (no build step for the site itself)",
+  "scripts": {
+    "validate:html": "html-validate index.html privacy.html"
+  },
+  "devDependencies": {
+    "html-validate": "^11.5.6"
+  }
+}

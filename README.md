@@ -25,3 +25,12 @@ python3 -m http.server 8000
 Push to `main`. GitHub Pages serves the root directory.
 
 No build step. No Node. No external runtime dependencies.
+
+## HTML validation
+
+`npm install && npm run validate:html` runs [html-validate](https://html-validate.org) over
+`index.html` and `privacy.html` to catch duplicate ids, unclosed tags, and invalid attribute
+usage before merge. This is dev-only tooling (CI + local checks) — it has no effect on the
+deployed site.
+
+CI runs this automatically on every push and pull request (`.github/workflows/html-validate.yml`).
