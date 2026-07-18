@@ -1,0 +1,12 @@
+{
+  "name": "parsee-website",
+  "private": true,
+  "version": "1.0.0",
+  "description": "Smoke tests for the Parsee marketing site",
+  "scripts": {
+    "test": "playwright test"
+  },
+  "devDependencies": {
+    "@playwright/test": "^1.48.0"
+  }
+}
