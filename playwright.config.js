@@ -15,8 +15,9 @@ module.exports = defineConfig({
   },
   expect: {
     toHaveScreenshot: {
-      // Font rendering / anti-aliasing varies slightly across machines.
-      maxDiffPixelRatio: 0.02,
+      // Small enough to still tolerate anti-aliasing jitter between runs,
+      // tight enough to catch a missing icon or broken section on a tall page.
+      maxDiffPixelRatio: 0.005,
     },
   },
 });

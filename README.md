@@ -40,3 +40,9 @@ npx playwright install chromium
 npm run test:visual          # check for regressions
 npm run test:visual:update   # intentional visual change: refresh baselines
 ```
+
+Baselines are suffixed `-darwin` (font rendering is platform-specific) and are
+only generated for macOS. There's no CI workflow yet — these tests run
+locally only. If this ever runs on a non-macOS runner, generate a matching
+set of `-linux` (or `-win32`) baselines there first, or the run will report
+missing snapshots instead of diffs.
