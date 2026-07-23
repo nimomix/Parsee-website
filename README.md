@@ -20,8 +20,20 @@ python3 -m http.server 8000
 # open http://localhost:8000
 ```
 
+## Checks
+
+`index.html` and `privacy.html` share footer markup and a contact email —
+run this after editing either page to catch copy-paste drift:
+
+```sh
+python3 scripts/check-shared-markup.py
+```
+
+Runs automatically in CI on any push/PR touching those files.
+
 ## Deploy
 
 Push to `main`. GitHub Pages serves the root directory.
 
-No build step. No Node. No external runtime dependencies.
+No build step. No Node. No external runtime dependencies (the consistency
+check above uses only Python's standard library).

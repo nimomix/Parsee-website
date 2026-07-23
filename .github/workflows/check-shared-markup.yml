@@ -1,0 +1,15 @@
+name: Check shared markup
+
+on:
+  push:
+    branches: [main]
+    paths: ["index.html", "privacy.html"]
+  pull_request:
+    paths: ["index.html", "privacy.html"]
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: python3 scripts/check-shared-markup.py
