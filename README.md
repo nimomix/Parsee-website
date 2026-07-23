@@ -25,3 +25,11 @@ python3 -m http.server 8000
 Push to `main`. GitHub Pages serves the root directory.
 
 No build step. No Node. No external runtime dependencies.
+
+## Tests
+
+`app.js` has a smoke test using Node's built-in test runner (no npm dependencies):
+
+```sh
+node --test
+```
