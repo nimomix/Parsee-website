@@ -37,3 +37,24 @@ hrefs, `img`/`script` src, favicons, and CSS `url()` assets under `images/` and
 Push to `main`. GitHub Pages serves the root directory.
 
 No build step. No Node. No external runtime dependencies.
+
+## Visual regression tests
+
+`tests/visual.spec.js` uses Playwright to screenshot the landing page at a
+desktop and a mobile width, each in light and dark `prefers-color-scheme`,
+and compares against the committed baselines in
+`tests/visual.spec.js-snapshots/`. This is dev tooling only — it doesn't ship
+with the site.
+
+```sh
+npm install
+npx playwright install chromium
+npm run test:visual          # check for regressions
+npm run test:visual:update   # intentional visual change: refresh baselines
+```
+
+Baselines are suffixed `-darwin` (font rendering is platform-specific) and are
+only generated for macOS. There's no CI workflow yet — these tests run
+locally only. If this ever runs on a non-macOS runner, generate a matching
+set of `-linux` (or `-win32`) baselines there first, or the run will report
+missing snapshots instead of diffs.
