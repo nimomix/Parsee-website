@@ -1,0 +1,8 @@
+{
+  "name": "parsee-website",
+  "private": true,
+  "description": "Dev-only test tooling for the Parsee marketing site. No runtime dependencies — see README.md.",
+  "scripts": {
+    "test": "node --test"
+  }
+}
