@@ -25,3 +25,18 @@ python3 -m http.server 8000
 Push to `main`. GitHub Pages serves the root directory.
 
 No build step. No Node. No external runtime dependencies.
+
+## Visual regression tests
+
+`tests/visual.spec.js` uses Playwright to screenshot the landing page at a
+desktop and a mobile width, each in light and dark `prefers-color-scheme`,
+and compares against the committed baselines in
+`tests/visual.spec.js-snapshots/`. This is dev tooling only — it doesn't ship
+with the site.
+
+```sh
+npm install
+npx playwright install chromium
+npm run test:visual          # check for regressions
+npm run test:visual:update   # intentional visual change: refresh baselines
+```

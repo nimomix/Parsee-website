@@ -3,3 +3,8 @@
 *.swo
 .idea/
 .vscode/
+
+# Playwright visual regression tests (tests/)
+node_modules/
+test-results/
+playwright-report/

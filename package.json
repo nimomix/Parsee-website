@@ -1,0 +1,13 @@
+{
+  "name": "parsee-website",
+  "private": true,
+  "version": "0.0.0",
+  "description": "Visual regression tests for the Parsee marketing site. The site itself has no build step and no dependencies.",
+  "scripts": {
+    "test:visual": "playwright test",
+    "test:visual:update": "playwright test --update-snapshots"
+  },
+  "devDependencies": {
+    "@playwright/test": "^1.61.1"
+  }
+}
