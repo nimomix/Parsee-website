@@ -34,7 +34,7 @@ const colorSchemes = [
 
 let hadViolations = false;
 
-const browser = await puppeteer.launch({ headless: "new" });
+const browser = await puppeteer.launch({ headless: true });
 
 try {
   for (const page of pages) {
