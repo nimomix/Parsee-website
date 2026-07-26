@@ -1,0 +1,16 @@
+{
+  "name": "parsee-website",
+  "private": true,
+  "version": "1.0.0",
+  "description": "QA tooling for the Parsee marketing site (markup validation + accessibility lint). The site itself has no build step and no runtime dependencies.",
+  "scripts": {
+    "lint:html": "node qa/lint-html.mjs",
+    "lint:a11y": "node qa/lint-a11y.mjs",
+    "test": "npm run lint:html && npm run lint:a11y"
+  },
+  "devDependencies": {
+    "axe-core": "^4.12.0",
+    "html-validate": "^11.5.0",
+    "puppeteer": "^25.3.0"
+  }
+}

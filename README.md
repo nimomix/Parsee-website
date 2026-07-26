@@ -25,3 +25,18 @@ python3 -m http.server 8000
 Push to `main`. GitHub Pages serves the root directory.
 
 No build step. No Node. No external runtime dependencies.
+
+## QA checks
+
+`qa/` holds Node-based dev tooling (not shipped to production) that lints
+`index.html` and `privacy.html`:
+
+```sh
+npm install
+npm test               # both checks below
+npm run lint:html      # W3C-style markup validation (html-validate)
+npm run lint:a11y      # axe-core pass: alt text, heading order, landmarks,
+                        # and color-contrast in dark mode
+```
+
+Runs automatically on push/PR via `.github/workflows/qa.yml`.
