@@ -67,7 +67,15 @@ def get_parsed(path):
 
 def is_local(value):
     scheme = urlsplit(value).scheme
-    return scheme == "" and not value.startswith("//")
+    return scheme not in EXTERNAL_SCHEMES and not value.startswith("//")
+
+
+def resolve_local_path(from_file, url_path):
+    """Resolve a URL path from an HTML file, honoring root-relative ('/...') paths
+    against the repo root instead of the filesystem root."""
+    if url_path.startswith("/"):
+        return (REPO_ROOT / url_path.lstrip("/")).resolve()
+    return (from_file.parent / url_path).resolve()
 
 
 def check_file(path, errors, warnings):
@@ -79,7 +87,7 @@ def check_file(path, errors, warnings):
         if not src:
             errors.append(f"{rel}:{line}: <img> has no src attribute")
         elif is_local(src):
-            target = (path.parent / urlsplit(src).path).resolve()
+            target = resolve_local_path(path, urlsplit(src).path)
             if not target.is_file():
                 errors.append(f"{rel}:{line}: broken image src '{src}' (no file at {target.relative_to(REPO_ROOT)})")
 
@@ -93,7 +101,7 @@ def check_file(path, errors, warnings):
             continue
         split = urlsplit(href)
         if split.path:
-            target = (path.parent / split.path).resolve()
+            target = resolve_local_path(path, split.path)
             if not target.is_file():
                 errors.append(f"{rel}:{line}: broken {attr_name} '{href}' (no file at {target.relative_to(REPO_ROOT)})")
                 continue

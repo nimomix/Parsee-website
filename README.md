@@ -28,6 +28,13 @@ Before pushing, verify every image/link resolves and every image has alt text:
 python3 scripts/check_html_integrity.py
 ```
 
+An `alt=""` is allowed (decorative images) and only warns; a missing `alt` attribute
+fails the check. Run its own test suite with:
+
+```sh
+python3 -m unittest discover -s scripts/tests
+```
+
 ## Deploy
 
 Push to `main`. GitHub Pages serves the root directory.
