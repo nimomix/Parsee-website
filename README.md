@@ -25,3 +25,9 @@ python3 -m http.server 8000
 Push to `main`. GitHub Pages serves the root directory.
 
 No build step. No Node. No external runtime dependencies.
+
+`_archive/` is excluded from the deploy because its name is underscore-prefixed, which
+GitHub Pages' default Jekyll build ignores — as long as no `.nojekyll` file is added.
+`scripts/check-archive-excluded.sh` checks that `index.html`/`privacy.html` never link into
+`_archive/` and that `.nojekyll` stays absent; it runs in CI on every push/PR to `main`
+(`.github/workflows/check-archive.yml`).

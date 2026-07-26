@@ -1,0 +1,15 @@
+name: Check archive exclusion
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Verify _archive/ is excluded from deploy
+        run: ./scripts/check-archive-excluded.sh
