@@ -37,3 +37,11 @@ hrefs, `img`/`script` src, favicons, and CSS `url()` assets under `images/` and
 Push to `main`. GitHub Pages serves the root directory.
 
 No build step. No Node. No external runtime dependencies.
+
+## Tests
+
+`app.js` has a smoke test using Node's built-in test runner (no npm dependencies):
+
+```sh
+node --test
+```
