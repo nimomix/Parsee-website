@@ -20,6 +20,14 @@ python3 -m http.server 8000
 # open http://localhost:8000
 ```
 
+## Integrity check
+
+Before pushing, verify every image/link resolves and every image has alt text:
+
+```sh
+python3 scripts/check_html_integrity.py
+```
+
 ## Deploy
 
 Push to `main`. GitHub Pages serves the root directory.
