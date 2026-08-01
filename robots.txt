@@ -1,0 +1,6 @@
+User-agent: *
+Allow: /
+
+# Old drafts and internal design docs — not part of the published site.
+Disallow: /_archive/
+Disallow: /docs/

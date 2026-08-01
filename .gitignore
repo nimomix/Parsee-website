@@ -3,3 +3,6 @@
 *.swo
 .idea/
 .vscode/
+
+# Old drafts kept locally only — never deploy (GitHub Pages serves whatever is committed)
+_archive/
