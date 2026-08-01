@@ -119,6 +119,18 @@ img, picture, svg { display: block; max-width: 100%; height: auto; }
 a { color: var(--accent); text-decoration: none; }
 a:hover { text-decoration: underline; }
 
+/* Keyboard focus — one consistent ring everywhere. The UA default is
+   near-invisible on image links like the App Store badge. */
+:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+/* Elements with no radius of their own get one so the ring isn't a hard box. */
+.appstore-link:focus-visible { border-radius: 8px; }
+.footer-links a:focus-visible,
+.back-link:focus-visible,
+.legal a:focus-visible { border-radius: 6px; }
+
 /* Display headings */
 .display {
   font-size: var(--fs-hero);
@@ -366,21 +378,30 @@ code {
   font-size: var(--fs-secondary);
 }
 .footer-links {
-  margin-top: var(--space-5);
+  /* one step down the scale: the links' 44px boxes add ~11px of their own
+     leading above the text, keeping the visual gap close to the old 48px */
+  margin-top: var(--space-4);
   display: flex;
   flex-wrap: wrap;
   align-items: center;
   justify-content: center;
-  gap: var(--space-1);
+  column-gap: 4px;
+  row-gap: var(--space-2);
   font-size: var(--fs-secondary);
 }
 .footer-links a {
+  /* 44px touch height — the row wraps on narrow screens, where the
+     WCAG 2.2 horizontal-spacing exemption no longer applies. */
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  padding: 0 4px;
   color: var(--text-muted);
 }
 .footer-links a:hover { color: var(--accent); }
 .footer-links .dot { color: var(--text-muted); opacity: 0.5; }
 .footer-mark {
-  margin-top: var(--space-5);
+  margin-top: var(--space-4);  /* ditto — the links box extends ~11px lower */
   width: 40px;
   height: 40px;
   border-radius: 9px;
