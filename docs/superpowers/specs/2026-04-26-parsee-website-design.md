@@ -60,7 +60,7 @@ Light by default with automatic dark mode via `prefers-color-scheme`. Apple-cano
 | `--bg` | `#ffffff` | `#0a0a0c` |
 | `--bg-alt` | `#fafafa` | `#111114` |
 | `--text` | `#1d1d1f` | `#f5f5f7` |
-| `--text-muted` | `#86868b` | `#86868b` |
+| `--text-muted` | `#6e6e73` (~5.1:1 on `--bg`; `#86868b` was 3.6:1 and failed WCAG AA) | `#86868b` (~5.5:1 on dark `--bg`) |
 | `--accent` | tuned to Parsee icon blue (~`#007AFF`, will sample from icon during implementation) | brighter variant for dark mode contrast |
 | `--divider` | very subtle (~`rgba(0,0,0,0.06)`) | `rgba(255,255,255,0.06)` |
 
