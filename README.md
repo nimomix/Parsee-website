@@ -11,11 +11,19 @@ Hosted via GitHub Pages at <https://nimomix.github.io/Parsee-website>.
 - `styles.css` — single stylesheet (CSS custom properties, dark mode via `prefers-color-scheme`)
 - `app.js` — minimal IntersectionObserver scroll-fade
 - `images/` — screenshots, app icon, self-hosted Inter font
-- `robots.txt` — crawl rules
-- `_archive/` — prior drafts, kept locally only. Gitignored on purpose: it was tracked
-  until 2026-08-01, which published six stale draft pages (and their pre-crop
-  screenshots) as live, crawlable URLs. Anything committed here is deployed — do not
-  re-add it. Earlier revisions are still in git history.
+- `sitemap.xml` — the two public URLs; submit in Search Console
+- `robots.txt` — allow-all + `Sitemap:`. Inert on a project site (crawlers only read
+  robots.txt from the origin root, which is the separate `nimomix.github.io` repo).
+  Kept correct in case the site moves to a custom domain. Read the file before adding
+  rules to it — they will not do what you expect.
+- `_archive/`, `docs/` — kept locally only, gitignored. Both were tracked until
+  2026-08-01; `docs/` was live at `/Parsee-website/docs/superpowers/...` as
+  `text/markdown`, exposing the internal plan and spec. Earlier revisions are still in
+  git history.
+
+Crawl/index control on this site is "don't commit it": not committing makes the URL
+404, which is both the block and the correct deindex signal. `Disallow` cannot do this
+job here.
 
 ## Local preview
 
