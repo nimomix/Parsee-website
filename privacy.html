@@ -23,21 +23,21 @@
       <a class="back-link" href="index.html">← Back to Parsee</a>
       <img class="page-mark" src="images/parsee-icon.png" alt="" width="48" height="48">
       <h1 class="page-title">Privacy Policy</h1>
-      <p class="page-meta muted">Last updated: 2026-08-01</p>
+      <p class="page-meta muted">Last updated: 2026-04-26</p>
     </div>
   </header>
 
   <article class="legal">
     <div class="prose">
 
-      <p>Parsee is built to respect your privacy. The app processes your JSON entirely on your Mac &mdash; no JSON file content, no field values, and no document data are ever sent to any server. This page describes what limited data <em>is</em> collected, why, and how to opt out. It covers both the Parsee app and this website.</p>
+      <p>Parsee is built to respect your privacy. The app processes your JSON entirely on your Mac &mdash; no JSON file content, no field values, and no document data are ever sent to any server. This page describes what limited data <em>is</em> collected, why, and how to opt out.</p>
 
       <h2>What Parsee does <em>not</em> collect</h2>
       <ul>
         <li>The contents of any JSON you open, paste, drag, fetch, or pipe into Parsee</li>
         <li>File names, file paths, or anything from your filesystem</li>
         <li>Your name, email address, or any account information (Parsee has no accounts)</li>
-        <li>Your IP address (no analytics provider used by the app or this site retains it)</li>
+        <li>Your IP address (neither analytics provider retains it)</li>
         <li>Cross-app or cross-site tracking identifiers</li>
       </ul>
 
@@ -72,12 +72,25 @@
       <h2>Opting out</h2>
       <p>If you prefer not to send any analytics, you can disable network access for Parsee using macOS's built-in firewall, or use Little Snitch / LuLu / equivalent to block outbound connections from the app. The Ask AI feature is opt-in and never activates without your explicit input.</p>
 
+      <!-- ===================================================================
+           PUBLISH THIS SECTION WHEN SITE ANALYTICS GO LIVE.
+
+           analytics.js ships with an empty SITE_TOKEN and loads nothing, so
+           this site currently collects nothing and the policy must not say
+           otherwise. In the same commit that pastes the Cloudflare site token
+           into analytics.js: delete these comment markers and set the
+           "Last updated" date at the top of this page to that day's date.
+           Tracked on DevBoard as parsee-web-059.
+           ===================================================================
+
       <h2>This website</h2>
       <p>This website uses <a href="https://www.cloudflare.com/web-analytics/">Cloudflare Web Analytics</a> to measure traffic in aggregate &mdash; how many people arrive, where they came from, and whether they are on a phone or a desktop. It exists so the pages can be improved, and nothing more.</p>
       <p>It is cookieless. The beacon sets no cookies and reads or writes nothing in your browser's storage &mdash; no <code>localStorage</code>, no <code>sessionStorage</code>, no IndexedDB. There is no cross-site tracking and no attempt to fingerprint you or follow you between visits.</p>
       <p>Per page view, Cloudflare records the page address, the referring page, your browser and device type, and a country derived from your IP address. Your IP address itself is discarded at the nearest Cloudflare data center and is never written to their databases or logs. See <a href="https://developers.cloudflare.com/web-analytics/">Cloudflare's Web Analytics documentation</a> for details.</p>
       <p>The site sets no advertising or tracking cookies of any kind, and the only third party it contacts is Cloudflare for the measurement described above.</p>
       <p>If your browser sends a Do Not Track or Global Privacy Control signal, this site honours it and the analytics beacon is never loaded. Blocking <code>static.cloudflareinsights.com</code> in an ad or tracker blocker also works, and nothing on the site depends on it.</p>
+
+           =================================================================== -->
 
       <h2>Children</h2>
       <p>Parsee is not directed at children under 13 and does not knowingly collect any data from children.</p>
