@@ -6,7 +6,7 @@
   --bg: #ffffff;
   --bg-alt: #fafafa;
   --text: #1d1d1f;
-  --text-muted: #86868b;
+  --text-muted: #6e6e73; /* 5.07:1 on --bg, 4.86:1 on --bg-alt — WCAG AA for <18px */
   --accent: #007AFF;
   --divider: rgba(0, 0, 0, 0.06);
   --shadow-screenshot: 0 30px 80px -20px rgba(0, 0, 0, 0.32),
