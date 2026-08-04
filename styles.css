@@ -307,6 +307,30 @@ code {
   }
 }
 
+/* ──────────── Mid-page CTA ──────────── */
+/* Repeat of the hero badge at the end of Act 2, so the long scroll has a
+   conversion point between the hero and the footer. */
+.midpage-cta {
+  margin-top: var(--space-7);
+  padding-top: var(--space-6);
+  border-top: 1px solid var(--divider);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+}
+.midpage-cta-lead {
+  font-size: var(--fs-sub);
+  line-height: 1.2;
+  letter-spacing: -0.01em;
+  font-weight: 600;
+  margin-bottom: var(--space-4);
+}
+.midpage-cta-trial {
+  margin-top: var(--space-2);
+  font-size: var(--fs-secondary);
+}
+
 /* ──────────── About ──────────── */
 .about {
   padding: var(--space-7) 0;
