@@ -174,7 +174,10 @@ section.tinted {
 }
 section + section { border-top: 1px solid var(--divider); }
 
-/* Screenshot frame */
+/* Screenshot frame.
+   Most shots are <picture> elements: below 768px they swap to a cropped,
+   zoomed "-mobile" variant so the text stays readable at phone widths.
+   Shots whose point is the whole window (services-menu) have no crop. */
 .screenshot {
   display: block;
   width: 100%;
@@ -294,12 +297,18 @@ code {
   code { background: rgba(255,255,255,0.06); }
 }
 
-/* Supporting screenshot — second shot stacked cleanly below the anchor */
+/* Supporting screenshot — second shot stacked cleanly below the anchor.
+   Full-bleed on phones: it carries no cropped mobile variant, so shrinking it
+   further would only cost legibility. */
 .support-shot {
-  max-width: 88%;
   margin-left: auto;
   margin-right: auto;
   margin-top: var(--space-4);
+}
+@media (min-width: 480px) {
+  .support-shot {
+    max-width: 88%;
+  }
 }
 @media (min-width: 768px) {
   .support-shot {
