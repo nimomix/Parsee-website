@@ -1,0 +1,21 @@
+# This file is served at https://nimomix.github.io/Parsee-website/robots.txt
+#
+# It deliberately contains no Disallow rules. robots.txt is scoped per-origin and
+# crawlers only ever fetch it from the origin root (RFC 9309 section 2.3). This is a
+# GitHub Pages *project* site, so the origin root — https://nimomix.github.io/robots.txt
+# — belongs to the separate nimomix.github.io user-site repo. Nothing this repo puts
+# here is read by any crawler. The file is kept so it is already correct if the site
+# ever moves to a custom domain (add a CNAME), at which point it does become live.
+#
+# Crawl control that actually works from this repo:
+#   1. Don't commit what shouldn't be public. GitHub Pages serves whatever is
+#      committed; unpublished paths simply 404, which is also the correct deindex
+#      signal (a Disallow would block the crawl and hide the 404 from Google).
+#      See .gitignore — _archive/ and docs/ are excluded for exactly this reason.
+#   2. sitemap.xml, which lives at a path this repo does control and can be
+#      submitted directly in Google Search Console.
+
+User-agent: *
+Allow: /
+
+Sitemap: https://nimomix.github.io/Parsee-website/sitemap.xml

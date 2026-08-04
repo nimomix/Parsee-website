@@ -3,3 +3,14 @@
 *.swo
 .idea/
 .vscode/
+
+# Kept locally only — never deploy. GitHub Pages publishes whatever is committed, and
+# robots.txt cannot hold anything back on a project site (see robots.txt for why), so
+# not committing is the only crawl control that works here.
+
+# Old drafts + their 12 MB of pre-crop screenshots.
+_archive/
+
+# Internal plan/spec (build commands, prior site structure). Was tracked until
+# 2026-08-01 and served live at /Parsee-website/docs/superpowers/... as text/markdown.
+docs/
