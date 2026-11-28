@@ -1,0 +1,336 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Mock — Slim persistent Download CTA · Parsee landing (parsee-web-029)</title>
+<!--
+  DESIGN MOCK for DevBoard ticket parsee-web-029.
+  Self-contained (inline CSS, no JS, no external resources). Palette, spacing,
+  type scale, shadow and motion tokens are copied verbatim from styles.css so
+  Nimo authorizes against the app's REAL design, not an invention.
+
+  This document shows what the proposed sticky bar looks like — it does NOT
+  ship the feature. No app files are touched until Nimo approves.
+-->
+<style>
+  /* ---- Tokens lifted verbatim from styles.css ---- */
+  .theme-light {
+    --bg: #ffffff;
+    --bg-alt: #fafafa;
+    --text: #1d1d1f;
+    --text-muted: #86868b;
+    --accent: #007AFF;
+    --divider: rgba(0, 0, 0, 0.06);
+    --shadow-screenshot: 0 30px 80px -20px rgba(0,0,0,.32), 0 12px 32px -10px rgba(0,0,0,.18), 0 0 0 1px rgba(0,0,0,.08);
+    /* proposed new token for the bar's chrome */
+    --bar-bg: rgba(255, 255, 255, 0.72);
+    --bar-shadow: 0 1px 0 var(--divider), 0 8px 24px -12px rgba(0,0,0,.22);
+  }
+  .theme-dark {
+    --bg: #0a0a0c;
+    --bg-alt: #111114;
+    --text: #f5f5f7;
+    --text-muted: #86868b;
+    --accent: #0A84FF;
+    --divider: rgba(255, 255, 255, 0.06);
+    --shadow-screenshot: 0 30px 80px -20px rgba(0,0,0,.75), 0 12px 32px -10px rgba(0,0,0,.5), 0 0 0 1px rgba(255,255,255,.06);
+    --bar-bg: rgba(10, 10, 12, 0.72);
+    --bar-shadow: 0 1px 0 var(--divider), 0 8px 24px -12px rgba(0,0,0,.6);
+  }
+
+  :root {
+    --space-1: 8px; --space-2: 16px; --space-3: 24px; --space-4: 32px;
+    --space-5: 48px; --space-6: 64px; --space-7: 96px;
+    --ls-display: -0.022em;
+    --ease: cubic-bezier(0.22, 0.61, 0.36, 1);
+  }
+
+  * { box-sizing: border-box; margin: 0; }
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", "Inter", system-ui, sans-serif;
+    line-height: 1.5;
+    background: #e9e9ec;
+    color: #1d1d1f;
+    -webkit-font-smoothing: antialiased;
+    padding: 40px 20px 80px;
+  }
+
+  /* ---- Mock page furniture (not part of the app) ---- */
+  .doc { max-width: 1180px; margin: 0 auto; }
+  .doc-head { text-align: center; margin-bottom: 8px; }
+  .doc-head h1 { font-size: 26px; letter-spacing: var(--ls-display); font-weight: 700; }
+  .doc-head p { color: #6b6b70; font-size: 15px; margin-top: 8px; max-width: 680px; margin-left: auto; margin-right: auto; }
+  .doc-head .ref { display:inline-block; margin-top: 12px; font: 500 12px ui-monospace,SFMono-Regular,Menlo,monospace; color:#6b6b70; background:#fff; border:1px solid #dcdce1; border-radius:999px; padding:4px 12px; }
+
+  .grid { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; margin-top: 36px; }
+  @media (max-width: 860px) { .grid { grid-template-columns: 1fr; } }
+  .grid-label { grid-column: 1 / -1; margin-top: 20px; font-size: 13px; font-weight: 600; letter-spacing: .04em; text-transform: uppercase; color: #8a8a90; }
+
+  .cap { font-size: 13px; color: #6b6b70; margin: 10px 4px 0; line-height: 1.5; }
+  .cap b { color: #1d1d1f; font-weight: 600; }
+
+  /* ---- Fake browser window that clips a page viewport ---- */
+  .win { border-radius: 14px; overflow: hidden; box-shadow: 0 24px 60px -24px rgba(0,0,0,.35), 0 0 0 1px rgba(0,0,0,.06); background:#fff; }
+  .win-bar { display:flex; align-items:center; gap:8px; height:34px; padding:0 12px; background: #f3f3f5; border-bottom:1px solid #e4e4e8; }
+  .theme-dark .win-bar { background:#17171b; border-bottom-color:#26262c; }
+  .dot { width:11px; height:11px; border-radius:50%; }
+  .dot.r{background:#ff5f57}.dot.y{background:#febc2e}.dot.g{background:#28c840}
+  .win-title { margin-left:8px; font-size:11px; color:#9a9aa0; }
+
+  .viewport {
+    position: relative;
+    height: 360px;
+    overflow: hidden;
+    background: var(--bg);
+    color: var(--text);
+  }
+
+  /* ---- THE PROPOSED STICKY BAR ---- */
+  .cta-bar {
+    position: absolute;   /* 'fixed' in the real page */
+    top: 0; left: 0; right: 0;
+    z-index: 10;
+    height: 58px;
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 0 24px;
+    background: var(--bar-bg);
+    -webkit-backdrop-filter: saturate(180%) blur(20px);
+    backdrop-filter: saturate(180%) blur(20px);
+    box-shadow: var(--bar-shadow);
+  }
+  .cta-brand { display: flex; align-items: center; gap: 10px; }
+  .app-icon {
+    width: 30px; height: 30px; border-radius: 7px; flex: none;
+    background-image: url(data:image/png;base64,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);
+    background-size: cover; background-position: center;
+    box-shadow: 0 0 0 1px rgba(0,0,0,.06);
+  }
+  .cta-wordmark { font-size: 17px; font-weight: 600; letter-spacing: -0.01em; color: var(--text); }
+  .cta-action .badge { height: 30px; width: auto; }
+  .cta-action { display: inline-block; transition: transform 200ms var(--ease); }
+
+  /* Show a soft ghost of the bar in the "before" frame so reviewers can see
+     exactly where it lives before it fades in. */
+  .cta-bar.ghost { opacity: 0; pointer-events: none; }
+
+  /* ---- Approximate page content behind the bar ---- */
+  .page { padding: 0 24px; }
+  .hero-block { text-align: center; padding-top: 40px; }
+  .hero-block .app-icon { width: 72px; height: 72px; border-radius: 17px; margin: 0 auto 16px; }
+  .hero-block h2 { font-size: 46px; line-height: 1.08; letter-spacing: var(--ls-display); font-weight: 700; }
+  .hero-block .tag { font-size: 22px; color: var(--text-muted); margin-top: 8px; }
+  .hero-block .badge { height: 44px; margin: 24px auto 0; }
+  .hero-block .trial { font-size: 15px; color: var(--text-muted); margin-top: 12px; }
+
+  .act-block { padding-top: 78px; text-align: center; }
+  .act-block .eyebrow { font-size: 13px; letter-spacing: .06em; text-transform: uppercase; color: var(--text-muted); }
+  .act-block h2 { font-size: 40px; line-height: 1.08; letter-spacing: var(--ls-display); font-weight: 700; margin-top: 6px; }
+  .act-block .sub { font-size: 20px; color: var(--text-muted); margin-top: 12px; }
+  .shot {
+    height: 150px; margin: 32px auto 0; max-width: 520px; border-radius: 12px;
+    background: linear-gradient(135deg, var(--bg-alt), var(--divider));
+    box-shadow: var(--shadow-screenshot);
+    display:flex; align-items:center; justify-content:center;
+    color: var(--text-muted); font: 500 13px ui-monospace,Menlo,monospace;
+  }
+  .act-block.tinted-fill { background: var(--bg-alt); }
+
+  .badge { display:block; }
+
+  /* ---- Spec sheet ---- */
+  .spec { margin-top: 44px; background:#fff; border:1px solid #e2e2e7; border-radius:14px; padding:28px 30px; }
+  .spec h2 { font-size:18px; font-weight:700; letter-spacing:-0.01em; }
+  .spec ul { margin:14px 0 0; padding-left:0; list-style:none; }
+  .spec li { position:relative; padding:9px 0 9px 22px; font-size:14px; color:#3a3a40; border-top:1px solid #f0f0f3; line-height:1.55; }
+  .spec li:first-child { border-top:0; }
+  .spec li::before { content:"›"; position:absolute; left:4px; color:#007AFF; font-weight:700; }
+  .spec code { font: 500 12.5px ui-monospace,SFMono-Regular,Menlo,monospace; background:#f3f3f6; padding:1px 6px; border-radius:5px; color:#1d1d1f; }
+  .spec b { font-weight:600; color:#1d1d1f; }
+  .foot { text-align:center; color:#9a9aa0; font-size:12px; margin-top:28px; }
+</style>
+</head>
+<body>
+<div class="doc">
+
+  <div class="doc-head">
+    <h1>Slim persistent Download CTA</h1>
+    <p>A thin sticky bar — app icon + “Parsee” + Mac App Store button — that fades in
+       once the hero’s download button scrolls out, giving a convinced mid-scroll reader
+       something to click without racing to the footer. Grounded in the live palette,
+       type scale, shadow and motion tokens from <code>styles.css</code>.</p>
+    <span class="ref">ticket parsee-web-029 · mock · not yet shipped</span>
+  </div>
+
+  <!-- LIGHT -->
+  <div class="grid theme-light">
+    <div class="grid-label">Light</div>
+
+    <div>
+      <div class="win">
+        <div class="win-bar"><span class="dot r"></span><span class="dot y"></span><span class="dot g"></span><span class="win-title">parsee.app — at the top</span></div>
+        <div class="viewport">
+          <div class="cta-bar ghost">
+            <div class="cta-brand"><span class="app-icon"></span><span class="cta-wordmark">Parsee</span></div>
+            <span class="cta-action"><svg class="badge" viewBox="0 0 156.1 40" aria-label="Download on the Mac App Store"><use href="#appstore-badge"/></svg></span>
+          </div>
+          <div class="page">
+            <div class="hero-block">
+              <span class="app-icon"></span>
+              <h2>Parsee</h2>
+              <p class="tag">Parse. See. Understand.</p>
+              <svg class="badge" viewBox="0 0 156.1 40" aria-label="Download on the Mac App Store"><use href="#appstore-badge"/></svg>
+              <p class="trial">Free 30-day trial</p>
+            </div>
+          </div>
+        </div>
+      </div>
+      <p class="cap"><b>Before — hero in view.</b> The bar is hidden; the hero already
+        carries the primary CTA, so a second one here would be redundant.</p>
+    </div>
+
+    <div>
+      <div class="win">
+        <div class="win-bar"><span class="dot r"></span><span class="dot y"></span><span class="dot g"></span><span class="win-title">parsee.app — scrolled past the hero</span></div>
+        <div class="viewport">
+          <div class="cta-bar">
+            <div class="cta-brand"><span class="app-icon"></span><span class="cta-wordmark">Parsee</span></div>
+            <span class="cta-action"><svg class="badge" viewBox="0 0 156.1 40" aria-label="Download on the Mac App Store"><use href="#appstore-badge"/></svg></span>
+          </div>
+          <div class="page">
+            <div class="act-block">
+              <p class="eyebrow">Act 2</p>
+              <h2>Find. Filter. Focus.</h2>
+              <p class="sub">From thousand-line JSON to the one value you care about.</p>
+              <div class="shot">Search · Filter · Focus Mode</div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <p class="cap"><b>After — bar faded in.</b> Slides down + fades over ~300ms as the
+        hero button leaves the viewport, then stays pinned. Translucent, blurred chrome
+        keeps the content readable underneath.</p>
+    </div>
+  </div>
+
+  <!-- DARK -->
+  <div class="grid theme-dark">
+    <div class="grid-label">Dark</div>
+
+    <div>
+      <div class="win">
+        <div class="win-bar"><span class="dot r"></span><span class="dot y"></span><span class="dot g"></span><span class="win-title">parsee.app — at the top</span></div>
+        <div class="viewport">
+          <div class="cta-bar ghost">
+            <div class="cta-brand"><span class="app-icon"></span><span class="cta-wordmark">Parsee</span></div>
+            <span class="cta-action"><svg class="badge" viewBox="0 0 156.1 40" aria-label="Download on the Mac App Store"><use href="#appstore-badge"/></svg></span>
+          </div>
+          <div class="page">
+            <div class="hero-block">
+              <span class="app-icon"></span>
+              <h2>Parsee</h2>
+              <p class="tag">Parse. See. Understand.</p>
+              <svg class="badge" viewBox="0 0 156.1 40" aria-label="Download on the Mac App Store"><use href="#appstore-badge"/></svg>
+              <p class="trial">Free 30-day trial</p>
+            </div>
+          </div>
+        </div>
+      </div>
+      <p class="cap"><b>Before — hero in view.</b> Same behavior in dark mode; the bar
+        stays hidden while the hero CTA is on screen.</p>
+    </div>
+
+    <div>
+      <div class="win">
+        <div class="win-bar"><span class="dot r"></span><span class="dot y"></span><span class="dot g"></span><span class="win-title">parsee.app — scrolled past the hero</span></div>
+        <div class="viewport">
+          <div class="cta-bar">
+            <div class="cta-brand"><span class="app-icon"></span><span class="cta-wordmark">Parsee</span></div>
+            <span class="cta-action"><svg class="badge" viewBox="0 0 156.1 40" aria-label="Download on the Mac App Store"><use href="#appstore-badge"/></svg></span>
+          </div>
+          <div class="page">
+            <div class="act-block tinted-fill">
+              <p class="eyebrow">Act 3</p>
+              <h2>Analyze. Compare. Ask.</h2>
+              <p class="sub">Insights, diffs, and AI answers — all in one place.</p>
+              <div class="shot">Insights · Compare · Ask AI</div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <p class="cap"><b>After — bar faded in.</b> Uses the dark <code>--bg</code> at 72%
+        with the same blur; the black App Store badge is Apple-standard in both schemes,
+        matching the hero and footer already on the page.</p>
+    </div>
+  </div>
+
+  <!-- SPEC -->
+  <div class="spec">
+    <h2>Proposed spec (for authorization)</h2>
+    <ul>
+      <li><b>Structure.</b> One <code>&lt;nav class="cta-bar"&gt;</code> at the top of
+        <code>&lt;body&gt;</code>: left = 30px app icon + “Parsee” wordmark (600,
+        17px, <code>-0.01em</code>); right = the existing Mac App Store badge at 30px
+        linking to the same App Store URL as the hero/footer.</li>
+      <li><b>Chrome.</b> <code>position: fixed</code>, full-width, 58px tall, on a new
+        <code>--bar-bg</code> token (<code>rgba(bg, 0.72)</code>) with
+        <code>backdrop-filter: saturate(180%) blur(20px)</code> and a 1px
+        <code>--divider</code> hairline — the macOS-native translucent toolbar look.</li>
+      <li><b>Trigger.</b> An <code>IntersectionObserver</code> on the hero download
+        button toggles an <code>.is-visible</code> class — same mechanism app.js
+        already uses for <code>.fade-in</code>. No scroll-position math, no new libraries.</li>
+      <li><b>Motion.</b> Fade + 8px slide-down over ~300ms on the existing
+        <code>--ease</code> curve.
+        <b>Reduced motion:</b> under <code>prefers-reduced-motion: reduce</code> the
+        transform is dropped and it appears instantly (mirrors the existing
+        <code>.fade-in</code> reduced-motion rule) — no continuous or attention-grabbing
+        animation.</li>
+      <li><b>Accessibility.</b> Badge link ≥44px hit area via vertical padding; text and
+        icon clear WCAG on both schemes; bar is a real <code>&lt;nav&gt;</code> landmark;
+        the blurred bar never overlaps focusable content because page top-padding is
+        unaffected (bar sits above the hero, which is never obscured).</li>
+      <li><b>No behavior changes.</b> Nothing existing moves — no shortcut, gesture,
+        default, or navigation flow is touched. This is purely additive; the hero and
+        footer CTAs are unchanged.</li>
+    </ul>
+  </div>
+
+  <p class="foot">Static mock · inline CSS only, no JavaScript, no external resources ·
+     Parsee marketing site · ticket parsee-web-029</p>
+</div>
+
+<!-- App Store badge defined once, reused via <use> (no JS needed) -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="appstore-badge" viewBox="0 0 156.10054 40">
+    <path d="M146.57123,0H9.53468c-.3667,0-.729,0-1.09473.002-.30615.002-.60986.00781-.91895.0127A13.21476,13.21476,0,0,0,5.5171.19141a6.66509,6.66509,0,0,0-1.90088.627A6.4378,6.4378,0,0,0,1.99757,1.99707,6.25844,6.25844,0,0,0,.81935,3.61816a6.60119,6.60119,0,0,0-.625,1.90332,12.993,12.993,0,0,0-.1792,2.002C.00587,7.83008.00489,8.1377,0,8.44434V31.5586c.00489.3105.00587.6113.01514.9219a12.99232,12.99232,0,0,0,.1792,2.0019,6.58756,6.58756,0,0,0,.625,1.9043A6.20778,6.20778,0,0,0,1.99757,38.001a6.27446,6.27446,0,0,0,1.61865,1.1787,6.70082,6.70082,0,0,0,1.90088.6308,13.45514,13.45514,0,0,0,2.0039.1768c.30909.0068.6128.0107.91895.0107C8.80567,40,9.168,40,9.53468,40H146.57123c.3594,0,.7246,0,1.084-.002.3047,0,.6172-.0039.9219-.0107a13.279,13.279,0,0,0,2-.1768,6.80432,6.80432,0,0,0,1.9082-.6308,6.27742,6.27742,0,0,0,1.6172-1.1787,6.39482,6.39482,0,0,0,1.1816-1.6143,6.60413,6.60413,0,0,0,.6191-1.9043,13.50643,13.50643,0,0,0,.1856-2.0019c.0039-.3106.0039-.6114.0039-.9219.0078-.3633.0078-.7246.0078-1.0938V9.53613c0-.36621,0-.72949-.0078-1.09179,0-.30664,0-.61426-.0039-.9209a13.5071,13.5071,0,0,0-.1856-2.002,6.6177,6.6177,0,0,0-.6191-1.90332,6.46619,6.46619,0,0,0-2.7988-2.7998,6.76754,6.76754,0,0,0-1.9082-.627,13.04394,13.04394,0,0,0-2-.17676c-.3047-.00488-.6172-.01074-.9219-.01269-.3594-.002-.7246-.002-1.084-.002Z" style="fill: #a6a6a6"/>
+    <path d="M8.44483,39.125c-.30468,0-.60205-.0039-.90429-.0107a12.68714,12.68714,0,0,1-1.86914-.1631,5.88381,5.88381,0,0,1-1.65674-.5479,5.40573,5.40573,0,0,1-1.397-1.0166,5.32082,5.32082,0,0,1-1.02051-1.3965,5.72184,5.72184,0,0,1-.543-1.6572,12.41339,12.41339,0,0,1-.1665-1.875c-.00634-.2109-.01464-.9131-.01464-.9131V8.44434S.88185,7.75293.8877,7.5498a12.37032,12.37032,0,0,1,.16553-1.87207,5.75552,5.75552,0,0,1,.54346-1.6621A5.3735,5.3735,0,0,1,2.61183,2.61768,5.56543,5.56543,0,0,1,4.01417,1.59521a5.82309,5.82309,0,0,1,1.65332-.54394A12.58589,12.58589,0,0,1,7.543.88721L8.44532.875h139.205l.9131.0127a12.38493,12.38493,0,0,1,1.8584.16259,5.93833,5.93833,0,0,1,1.6709.54785,5.59374,5.59374,0,0,1,2.415,2.41993,5.76267,5.76267,0,0,1,.5352,1.64892,12.995,12.995,0,0,1,.1738,1.88721c.0029.2832.0029.5874.0029.89014.0079.375.0079.73193.0079,1.09179V30.4648c0,.3633,0,.7178-.0079,1.0752,0,.3252,0,.6231-.0039.9297a12.73127,12.73127,0,0,1-.1709,1.8535,5.739,5.739,0,0,1-.54,1.67,5.48029,5.48029,0,0,1-1.0156,1.3857,5.4129,5.4129,0,0,1-1.3994,1.0225,5.86168,5.86168,0,0,1-1.668.5498,12.54218,12.54218,0,0,1-1.8692.1631c-.2929.0068-.5996.0107-.8974.0107l-1.084.002Z"/>
+    <path d="M24.76888,20.30068a4.94881,4.94881,0,0,1,2.35656-4.15206,5.06566,5.06566,0,0,0-3.99116-2.15768c-1.67924-.17626-3.30719,1.00483-4.1629,1.00483-.87227,0-2.18977-.98733-3.6085-.95814a5.31529,5.31529,0,0,0-4.47292,2.72787c-1.934,3.34842-.49141,8.26947,1.3612,10.97608.9269,1.32535,2.01018,2.8058,3.42763,2.7533,1.38706-.05753,1.9051-.88448,3.5794-.88448,1.65876,0,2.14479.88448,3.591.8511,1.48838-.02416,2.42613-1.33124,3.32051-2.66914a10.962,10.962,0,0,0,1.51842-3.09251A4.78205,4.78205,0,0,1,24.76888,20.30068Z" style="fill: #fff"/>
+    <path d="M22.03725,12.21089a4.87248,4.87248,0,0,0,1.11452-3.49062,4.95746,4.95746,0,0,0-3.20758,1.65961,4.63634,4.63634,0,0,0-1.14371,3.36139A4.09905,4.09905,0,0,0,22.03725,12.21089Z" style="fill: #fff"/>
+    <path d="M46.14895,30.49609V21.35645H46.0884l-3.74316,9.04492H40.91652l-3.75293-9.04492H37.104v9.13965H35.34816v-12.418h2.22949l4.01855,9.80176h.06836l4.01074-9.80176h2.2373v12.418Z" style="fill: #fff"/>
+    <path d="M49.396,27.92285c0-1.583,1.21289-2.53906,3.36523-2.668l2.47852-.1377v-.68848c0-1.00684-.66309-1.5752-1.791-1.5752a1.73035,1.73035,0,0,0-1.90137,1.27441H49.8091c.05176-1.63574,1.5752-2.79687,3.69141-2.79687,2.16016,0,3.58887,1.17871,3.58887,2.96v6.20508H55.30813V29.00684h-.043a3.23683,3.23683,0,0,1-2.85742,1.64453A2.74447,2.74447,0,0,1,49.396,27.92285Zm5.84375-.81738V26.4082l-2.22949.1377c-1.11035.06934-1.73828.55078-1.73828,1.3252,0,.792.6543,1.30859,1.65234,1.30859A2.17046,2.17046,0,0,0,55.23977,27.10547Z" style="fill: #fff"/>
+    <path d="M64.89309,24.55762a1.99909,1.99909,0,0,0-2.13379-1.66895c-1.42871,0-2.375,1.19629-2.375,3.08105,0,1.92773.95508,3.08887,2.3916,3.08887a1.94829,1.94829,0,0,0,2.11719-1.626h1.79A3.61835,3.61835,0,0,1,62.7593,30.6084c-2.582,0-4.26855-1.76465-4.26855-4.63867,0-2.81445,1.68652-4.63867,4.251-4.63867a3.63931,3.63931,0,0,1,3.9248,3.22656Z" style="fill: #fff"/>
+    <path d="M78.7593,27.13965H74.0259l-1.13672,3.35645H70.8843l4.4834-12.418h2.083l4.4834,12.418H79.895Zm-4.24316-1.54883h3.752l-1.84961-5.44727h-.05176Z" style="fill: #fff"/>
+    <path d="M91.61672,25.96973c0,2.81348-1.50586,4.62109-3.77832,4.62109a3.0693,3.0693,0,0,1-2.84863-1.584h-.043v4.48438H83.0884V21.44238h1.79883v1.50586h.03418a3.21161,3.21161,0,0,1,2.88281-1.60059C90.10207,21.34766,91.61672,23.16406,91.61672,25.96973Zm-1.91016,0c0-1.833-.94727-3.03809-2.39258-3.03809-1.41992,0-2.375,1.23047-2.375,3.03809,0,1.82422.95508,3.0459,2.375,3.0459C88.7593,29.01563,89.70656,27.81934,89.70656,25.96973Z" style="fill: #fff"/>
+    <path d="M101.58156,25.96973c0,2.81348-1.50586,4.62109-3.77832,4.62109a3.0693,3.0693,0,0,1-2.84863-1.584h-.043v4.48438h-1.8584V21.44238h1.79883v1.50586h.03418a3.21162,3.21162,0,0,1,2.88281-1.60059C100.06691,21.34766,101.58156,23.16406,101.58156,25.96973Zm-1.91016,0c0-1.833-.94727-3.03809-2.39258-3.03809-1.41992,0-2.375,1.23047-2.375,3.03809,0,1.82422.95508,3.0459,2.375,3.0459C98.72414,29.01563,99.67141,27.81934,99.67141,25.96973Z" style="fill: #fff"/>
+    <path d="M108.1675,27.03613c.1377,1.23145,1.334,2.04,2.96875,2.04,1.56641,0,2.69336-.80859,2.69336-1.91895,0-.96387-.67969-1.541-2.28906-1.93652l-1.60937-.3877c-2.28027-.55078-3.33887-1.61719-3.33887-3.34766,0-2.14258,1.86719-3.61426,4.51855-3.61426,2.624,0,4.42285,1.47168,4.4834,3.61426h-1.876c-.1123-1.23926-1.13672-1.9873-2.63379-1.9873s-2.52149.75684-2.52149,1.8584c0,.87793.65431,1.39453,2.25489,1.79l1.36816.33594c2.54785.60254,3.60645,1.626,3.60645,3.44238,0,2.32324-1.85059,3.77832-4.79395,3.77832-2.75391,0-4.61328-1.4209-4.7334-3.667Z" style="fill: #fff"/>
+    <path d="M119.80324,19.2998v2.14258h1.72168v1.47168h-1.72168v4.99121c0,.77539.34473,1.13672,1.10156,1.13672a5.80752,5.80752,0,0,0,.61133-.043v1.46289a5.10351,5.10351,0,0,1-1.03223.08594c-1.833,0-2.54785-.68848-2.54785-2.44434V22.91406h-1.31641V21.44238h1.31641V19.2998Z" style="fill: #fff"/>
+    <path d="M122.521,25.96973c0-2.84863,1.67773-4.63867,4.29395-4.63867,2.625,0,4.29492,1.79,4.29492,4.63867,0,2.85645-1.66113,4.63867-4.29492,4.63867C124.18215,30.6084,122.521,28.82617,122.521,25.96973Zm6.69531,0c0-1.9541-.89551-3.10742-2.40137-3.10742s-2.40137,1.16211-2.40137,3.10742c0,1.96191.89551,3.10645,2.40137,3.10645S129.21633,27.93164,129.21633,25.96973Z" style="fill: #fff"/>
+    <path d="M132.64309,21.44238h1.77246v1.541h.043a2.1594,2.1594,0,0,1,2.17773-1.63574,2.86616,2.86616,0,0,1,.63672.06934v1.73828a2.598,2.598,0,0,0-.835-.1123,1.87264,1.87264,0,0,0-1.93651,2.083v5.37012h-1.8584Z" style="fill: #fff"/>
+    <path d="M145.84035,27.83691c-.25,1.64355-1.85059,2.77148-3.89844,2.77148-2.63379,0-4.26855-1.76465-4.26855-4.5957,0-2.83984,1.64355-4.68164,4.19043-4.68164,2.50488,0,4.08008,1.7207,4.08008,4.46582v.63672h-6.39453v.1123a2.358,2.358,0,0,0,2.43555,2.56445,2.04834,2.04834,0,0,0,2.09082-1.27344Zm-6.28223-2.70215h4.52637a2.1773,2.1773,0,0,0-2.2207-2.29785A2.292,2.292,0,0,0,139.55813,25.13477Z" style="fill: #fff"/>
+    <path d="M37.82619,8.731a2.63964,2.63964,0,0,1,2.80762,2.96484c0,1.90625-1.03027,3.002-2.80762,3.002H35.67092V8.731Zm-1.22852,5.123h1.125a1.87588,1.87588,0,0,0,1.96777-2.146,1.881,1.881,0,0,0-1.96777-2.13379h-1.125Z" style="fill: #fff"/>
+    <path d="M41.68068,12.44434a2.13323,2.13323,0,1,1,4.24707,0,2.13358,2.13358,0,1,1-4.24707,0Zm3.333,0c0-.97607-.43848-1.54687-1.208-1.54687-.77246,0-1.207.5708-1.207,1.54688,0,.98389.43457,1.55029,1.207,1.55029C44.57521,13.99463,45.01369,13.42432,45.01369,12.44434Z" style="fill: #fff"/>
+    <path d="M51.57326,14.69775h-.92187l-.93066-3.31641h-.07031l-.92676,3.31641h-.91309l-1.24121-4.50293h.90137l.80664,3.436h.06641l.92578-3.436h.85254l.92578,3.436h.07031l.80273-3.436h.88867Z" style="fill: #fff"/>
+    <path d="M53.85354,10.19482H54.709v.71533h.06641a1.348,1.348,0,0,1,1.34375-.80225,1.46456,1.46456,0,0,1,1.55859,1.6748v2.915h-.88867V12.00586c0-.72363-.31445-1.0835-.97168-1.0835a1.03294,1.03294,0,0,0-1.0752,1.14111v2.63428h-.88867Z" style="fill: #fff"/>
+    <path d="M59.09377,8.437h.88867v6.26074h-.88867Z" style="fill: #fff"/>
+    <path d="M61.21779,12.44434a2.13323,2.13323,0,1,1,4.24707,0,2.13358,2.13358,0,1,1-4.24707,0Zm3.333,0c0-.97607-.43848-1.54687-1.208-1.54687-.77246,0-1.207.5708-1.207,1.54688,0,.98389.43457,1.55029,1.207,1.55029C64.11232,13.99463,64.5508,13.42432,64.5508,12.44434Z" style="fill: #fff"/>
+    <path d="M66.40041,13.42432c0-.81055.60352-1.27783,1.6748-1.34424l1.21973-.07031v-.38867c0-.47559-.31445-.74414-.92187-.74414-.49609,0-.83984.18213-.93848.50049h-.86035c.09082-.77344.81836-1.26953,1.83984-1.26953,1.12891,0,1.76563.562,1.76563,1.51318v3.07666h-.85547v-.63281h-.07031a1.515,1.515,0,0,1-1.35254.707A1.36026,1.36026,0,0,1,66.40041,13.42432Zm2.89453-.38477v-.37646l-1.09961.07031c-.62012.0415-.90137.25244-.90137.64941,0,.40527.35156.64111.835.64111A1.0615,1.0615,0,0,0,69.29494,13.03955Z" style="fill: #fff"/>
+    <path d="M71.34768,12.44434c0-1.42285.73145-2.32422,1.86914-2.32422a1.484,1.484,0,0,1,1.38086.79h.06641V8.437h.88867v6.26074h-.85156v-.71143h-.07031a1.56284,1.56284,0,0,1-1.41406.78564C72.07131,14.772,71.34768,13.87061,71.34768,12.44434Zm.918,0c0,.95508.4502,1.52979,1.20313,1.52979.749,0,1.21191-.583,1.21191-1.52588,0-.93848-.46777-1.52979-1.21191-1.52979C72.72072,10.91846,72.26564,11.49707,72.26564,12.44434Z" style="fill: #fff"/>
+    <path d="M79.22951,12.44434a2.13346,2.13346,0,1,1,4.24756,0,2.1338,2.1338,0,1,1-4.24756,0Zm3.333,0c0-.97607-.43848-1.54687-1.208-1.54687-.77246,0-1.207.5708-1.207,1.54688,0,.98389.43457,1.55029,1.207,1.55029C82.124,13.99463,82.56252,13.42432,82.56252,12.44434Z" style="fill: #fff"/>
+    <path d="M84.66945,10.19482h.85547v.71533h.06641a1.348,1.348,0,0,1,1.34375-.80225,1.46456,1.46456,0,0,1,1.55859,1.6748v2.915H87.605V12.00586c0-.72363-.31445-1.0835-.97168-1.0835a1.03294,1.03294,0,0,0-1.0752,1.14111v2.63428h-.88867Z" style="fill: #fff"/>
+    <path d="M93.51516,9.07373v1.1416h.97559v.74854h-.97559V13.2793c0,.47168.19434.67822.63672.67822a2.96657,2.96657,0,0,0,.33887-.02051v.74023a2.9155,2.9155,0,0,1-.4834.04541c-.98828,0-1.38184-.34766-1.38184-1.21582v-2.543h-.71484v-.74854h.71484V9.07373Z" style="fill: #fff"/>
+    <path d="M95.70461,8.437h.88086v2.48145h.07031a1.3856,1.3856,0,0,1,1.373-.80664,1.48339,1.48339,0,0,1,1.55078,1.67871v2.90723H98.69v-2.688c0-.71924-.335-1.0835-.96289-1.0835a1.05194,1.05194,0,0,0-1.13379,1.1416v2.62988h-.88867Z" style="fill: #fff"/>
+    <path d="M104.76125,13.48193a1.828,1.828,0,0,1-1.95117,1.30273A2.04531,2.04531,0,0,1,100.73,12.46045a2.07685,2.07685,0,0,1,2.07617-2.35254c1.25293,0,2.00879.856,2.00879,2.27V12.688h-3.17969v.0498a1.1902,1.1902,0,0,0,1.19922,1.29,1.07934,1.07934,0,0,0,1.07129-.5459Zm-3.126-1.45117h2.27441a1.08647,1.08647,0,0,0-1.1084-1.1665A1.15162,1.15162,0,0,0,101.63527,12.03076Z" style="fill: #fff"/>
+  </symbol>
+</svg>
+</body>
+</html>
