@@ -267,6 +267,7 @@ section + section { border-top: 1px solid var(--divider); }
   margin-top: var(--space-2);
   font-size: var(--fs-secondary);
 }
+.trial-sep { opacity: 0.5; padding: 0 0.15em; }
 .hero-screenshot {
   margin-top: var(--space-6);
   width: 100%;
