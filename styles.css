@@ -119,6 +119,17 @@ img, picture, svg { display: block; max-width: 100%; height: auto; }
 a { color: var(--accent); text-decoration: none; }
 a:hover { text-decoration: underline; }
 
+/* Visible focus rings for keyboard/switch navigation (WCAG 2.2 focus-appearance) */
+a:focus-visible,
+.feedback-btn:focus-visible,
+.appstore-link:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 3px;
+  border-radius: 4px;
+}
+/* Pill button: match the outline corners to the element */
+.feedback-btn:focus-visible { border-radius: 999px; }
+
 /* Display headings */
 .display {
   font-size: var(--fs-hero);
