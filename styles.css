@@ -119,6 +119,14 @@ img, picture, svg { display: block; max-width: 100%; height: auto; }
 a { color: var(--accent); text-decoration: none; }
 a:hover { text-decoration: underline; }
 
+/* Keyboard focus ring (WCAG 2.4.7). The 2px offset keeps the ring on page
+   background, so it stays visible on the filled .feedback-btn:hover state
+   where the button background is itself --accent. */
+:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
 /* Display headings */
 .display {
   font-size: var(--fs-hero);
@@ -259,6 +267,9 @@ section + section { border-top: 1px solid var(--divider); }
 }
 .appstore-link {
   display: inline-block;
+  /* Purely so the focus ring follows the badge artwork's rounded corners —
+     the link itself paints no background or border. */
+  border-radius: 10px;
   transition: transform 200ms var(--ease);
 }
 .appstore-link:hover { transform: translateY(-1px); text-decoration: none; }
