@@ -8,7 +8,10 @@
   --text: #1d1d1f;
   --text-muted: #6e6e73; /* 5.07:1 on --bg, 4.86:1 on --bg-alt — WCAG AA for <18px */
   --accent: #007AFF;
+  /* Solid-fill CTA blue — darker than --accent so white label clears 4.5:1 */
+  --accent-solid: #0062CC;
   --divider: rgba(0, 0, 0, 0.06);
+  --sticky-bg: rgba(255, 255, 255, 0.72);
   --shadow-screenshot: 0 30px 80px -20px rgba(0, 0, 0, 0.32),
                        0 12px 32px -10px rgba(0, 0, 0, 0.18),
                        0 0 0 1px rgba(0, 0, 0, 0.08);
@@ -55,7 +58,9 @@
     --text: #f5f5f7;
     --text-muted: #86868b;
     --accent: #0A84FF;
+    --accent-solid: #0A6ED9;
     --divider: rgba(255, 255, 255, 0.06);
+    --sticky-bg: rgba(10, 10, 12, 0.72);
     --shadow-screenshot: 0 30px 80px -20px rgba(0, 0, 0, 0.75),
                          0 12px 32px -10px rgba(0, 0, 0, 0.5),
                          0 0 0 1px rgba(255, 255, 255, 0.06);
@@ -223,6 +228,83 @@ section + section { border-top: 1px solid var(--divider); }
     transition-duration: 0.01ms !important;
   }
   .fade-in { opacity: 1; transform: none; }
+}
+
+/* ──────────── Sticky download CTA ──────────── */
+/* Hidden until the hero scrolls away — .is-visible is set by app.js. */
+.sticky-cta {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 10;
+  background: var(--bg);
+  border-bottom: 1px solid var(--divider);
+  opacity: 0;
+  visibility: hidden;
+  transform: translateY(-100%);
+  transition: opacity 240ms var(--ease),
+              transform 240ms var(--ease),
+              visibility 240ms var(--ease);
+}
+@supports ((backdrop-filter: blur(20px)) or (-webkit-backdrop-filter: blur(20px))) {
+  .sticky-cta {
+    background: var(--sticky-bg);
+    -webkit-backdrop-filter: saturate(180%) blur(20px);
+    backdrop-filter: saturate(180%) blur(20px);
+  }
+}
+.sticky-cta.is-visible {
+  opacity: 1;
+  visibility: visible;
+  transform: translateY(0);
+}
+.sticky-cta-inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-2);
+  padding-top: var(--space-1);
+  padding-bottom: var(--space-1);
+}
+.sticky-mark {
+  display: flex;
+  align-items: center;
+  gap: var(--space-1);
+}
+.sticky-mark img {
+  width: 28px;
+  height: 28px;
+  border-radius: 7px;
+}
+.sticky-wordmark {
+  font-size: var(--fs-body);
+  font-weight: 600;
+  letter-spacing: -0.01em;
+  color: var(--text);
+}
+.sticky-btn {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  padding: 0 var(--space-3);
+  border-radius: 999px;
+  background: var(--accent-solid);
+  color: #fff;
+  font-size: var(--fs-secondary);
+  font-weight: 600;
+  white-space: nowrap;
+  transition: transform 200ms var(--ease);
+}
+.sticky-btn:hover {
+  transform: translateY(-1px);
+  text-decoration: none;
+}
+
+/* Must follow the rules above — same specificity, so source order decides. */
+@media (prefers-reduced-motion: reduce) {
+  .sticky-cta { transform: none; }
+  .sticky-btn:hover { transform: none; }
 }
 
 /* ──────────── Hero ──────────── */
